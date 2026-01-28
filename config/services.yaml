@@ -21,3 +21,22 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # Services Mailer pour différents expéditeurs
+    app.mailer.newsletter:
+        class: App\Service\Mailer\Mailer
+        arguments:
+            $fromAddress: 'newsletter@eheio.ma'
+            
+    app.mailer.register:
+        class: App\Service\Mailer\Mailer
+        arguments:
+            $fromAddress: 'register@eheio.ma'
+            
+    app.mailer.alert:
+        class: App\Service\Mailer\Mailer
+        arguments:
+            $fromAddress: 'alert@eheio.ma'
+
+    # Alias pour utiliser le service newsletter par défaut
+    App\Service\Mailer\Mailer: '@app.mailer.newsletter'
